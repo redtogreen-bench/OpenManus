@@ -1,13 +1,6 @@
 name: Pre-commit checks
 
-on:
-  pull_request:
-    branches:
-      - '**'
-  push:
-    branches:
-      - '**'
-
+on: push
 jobs:
   pre-commit-check:
     runs-on: ubuntu-latest
