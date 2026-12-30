@@ -1,8 +1,10 @@
 import asyncio
 import os
 import sys
+
 print(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))))
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))))
+
 from app.agent.data_analysis import DataAnalysis
 from app.agent.manus import Manus
 
@@ -76,7 +78,7 @@ Date,Weekday,StudyHours,HomeworkHours,ReadingMinutes,ScreenTime,PhysicalActivity
 2023-09-29,周五,4.5,1.6,45,1.4,1.2,出勤,89,7.8,5
 2023-09-30,周六,3.7,2.4,44,1.3,0.8,出勤,86,8.3,4
 
-"""
+""",
     )
 
 

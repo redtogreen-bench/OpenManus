@@ -1,8 +1,10 @@
 import asyncio
 import os
 import sys
+
 print(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))))
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))))
+
 from app.agent.data_analysis import DataAnalysis
 from app.logger import logger
 
@@ -89,7 +91,7 @@ tasks = [
             2023-04-24,E,41413.82,正常
             2023-04-24,C,723.24,正常
             2023-04-25,C,10678.08,正常
-            2023-04-25,E,44791.10,正常"""
+            2023-04-25,E,44791.10,正常""",
     }
 ]
 

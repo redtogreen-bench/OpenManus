@@ -13,7 +13,7 @@ class VisualizationPrepare(NormalPythonExecute):
             "code_type": {
                 "description": "code type, visualization: csv -> chart",
                 "type": "string",
-                "default": "visualization"
+                "default": "visualization",
             },
             "code": {
                 "type": "string",

@@ -1,11 +1,11 @@
-import sys
 import asyncio
 import json
 import os
+import sys
+from typing import Any, Hashable
+
 print(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
-
-from typing import Any, Hashable
 
 import pandas as pd
 from pydantic import Field, model_validator
@@ -59,9 +59,9 @@ Contains chart insights data in format:
 
     def load_chart_with_css(self, chart_path):
         # 读取 HTML 文件
-        with open(chart_path, 'r', encoding='utf-8') as f:
+        with open(chart_path, "r", encoding="utf-8") as f:
             html_content = f.read()
-        html_content = html_content.replace('`', "'")
+        html_content = html_content.replace("`", "'")
 
         # 在 <head> 里插入 CSS
         css = """
@@ -85,7 +85,7 @@ Contains chart insights data in format:
         else:
             html_content = css + html_content
 
-        with open(chart_path, 'w', encoding='utf-8') as f:
+        with open(chart_path, "w", encoding="utf-8") as f:
             f.write(html_content)
 
     def get_file_path(
@@ -142,7 +142,7 @@ Contains chart insights data in format:
         for index, result in enumerate(results):
             chart_path = chart_file_path[index]
             if "error" in result and "chart_path" not in result:
-                error_list.append(f"Error in {chart_path}: {result['error']}")
+                error_list.append(f"Error in {chart_path}: {result["error"]}")
             else:
                 success_list.append(chart_path)
                 self.load_chart_with_css(chart_path)

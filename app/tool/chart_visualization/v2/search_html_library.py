@@ -1,15 +1,16 @@
-from app.tool.base import BaseTool, ToolResult
-from typing import ClassVar, Dict
-from pydantic import BaseModel, ConfigDict, Field, model_validator
 from pathlib import Path
+from typing import ClassVar, Dict, List
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
 from app.config import config
+from app.tool.base import BaseTool, ToolResult
 from app.tool.file_operators import (
     FileOperator,
     LocalFileOperator,
     PathLike,
     SandboxFileOperator,
 )
-from typing import List
 
 class SearchHtmlLibraryResponse(ToolResult):
     """Structured response from the SearchHtmlLibrary tool, inheriting ToolResult."""
@@ -135,7 +136,7 @@ class SearchHtmlLibrary(BaseTool):
                 print(f"Failed to read component {component}: {str(e)}")
                 components_content[component] = f"Error loading {component} component"
 
-        theme=f"https://cdn.jsdelivr.net/npm/bootswatch@5/dist/{report_bootstrap_theme.lower()}/bootstrap.min.css"
+        theme = f"https://cdn.jsdelivr.net/npm/bootswatch@5/dist/{report_bootstrap_theme.lower()}/bootstrap.min.css"
         return SearchHtmlLibraryResponse(
             report_bootstrap_theme=theme,
             components_content=components_content

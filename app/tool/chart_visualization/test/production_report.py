@@ -1,8 +1,10 @@
 import asyncio
 import os
 import sys
+
 print(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))))
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))))
+
 from app.agent.data_analysis import DataAnalysis
 from app.agent.manus import Manus
 
@@ -115,7 +117,7 @@ Category,SubCategory,Range,Level,Description
 数据完整性,日期覆盖,4月1-25日,完整,覆盖主要业务日期
 数据质量,金额精度,两位小数,标准,财务数据标准格式
 业务连续性,工作日,正常营业,良好,除周末外正常营业
-"""
+""",
     )
 
 
